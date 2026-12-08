@@ -4,6 +4,8 @@ export type Lang = 'en' | 'ru';
 export const LANGS: Lang[] = ['en', 'ru'];
 export const LOCALES: Record<Lang, string> = { en: 'en-US', ru: 'ru-RU' };
 export const LANG_STORAGE_KEY = 'problesk-lang';
+/** Language shown on the first visit, before the visitor picks one with the EN / RU button */
+export const DEFAULT_LANG: Lang = 'ru';
 
 const en = {
   meta: {
@@ -225,7 +227,7 @@ export interface I18n {
   setLang: (lang: Lang) => void;
 }
 
-export const I18nContext = createContext<I18n>({ lang: 'en', t: en, setLang: () => {} });
+export const I18nContext = createContext<I18n>({ lang: DEFAULT_LANG, t: dictionaries[DEFAULT_LANG], setLang: () => {} });
 
 export const useI18n = () => useContext(I18nContext);
 
@@ -236,7 +238,7 @@ export function readStoredLang(): Lang {
   } catch {
     /* storage unavailable */
   }
-  return 'en';
+  return DEFAULT_LANG;
 }
 
 export function storeLang(lang: Lang) {

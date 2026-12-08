@@ -14,7 +14,7 @@ npm run build    # production build into dist/
 - `src/sections/` — `Hero`, `Products`, `Partnership`, `Contacts`
 - `src/components/` — header, side pager, cart drawer, SVG product illustrations, logo
 - `src/data/products.ts` — categories, products (English + Russian text), prices and the `CURRENCY` code
-- `src/i18n.ts` — every interface string in English and Russian; the EN / RU button in the header switches language and the choice is remembered in the browser
+- `src/i18n.ts` — every interface string in Russian and English. Russian is the default (`DEFAULT_LANG`); the EN / RU button in the header switches language and the choice is remembered in the browser
 - `src/index.css` — all styles; colours live in the `:root` variables (`--red`, `--bg`, `--fg`)
 
 ## Fitting every screen
