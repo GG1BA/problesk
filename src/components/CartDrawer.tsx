@@ -89,7 +89,7 @@ export function CartDrawer({ open, lines, onClose, onChangeQty, onOrder }: Props
                 <strong>{formatPrice(total, lang)}</strong>
               </div>
               <button
-                className="btn btn--red btn--wide"
+                className="btn btn--accent btn--wide"
                 onClick={() => {
                   onOrder();
                   setOrdered(true);

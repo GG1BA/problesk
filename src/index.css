@@ -1,10 +1,21 @@
 :root {
-  --bg: #000;
-  --fg: #fff;
-  --muted: rgba(255, 255, 255, 0.58);
-  --line: #fff;
-  --line-soft: rgba(255, 255, 255, 0.18);
-  --red: #e10600;
+  /* Light theme (default). Crystal blue accent:
+     --accent        marks, lines and text placed on the page background
+     --accent-fill   filled surfaces (buttons, badges, chips)
+     --on-accent     text on --accent-fill
+     --accent-on-fg  accent placed on an --fg coloured surface (button hover) */
+  color-scheme: light;
+  --bg: #fbfdfe;
+  --fg: #0a1418;
+  --muted: rgba(10, 20, 24, 0.6);
+  --line: #0a1418;
+  --line-soft: rgba(10, 20, 24, 0.16);
+  --accent: #0b97cf;
+  --accent-fill: #8ad9f5;
+  --on-accent: #04212d;
+  --accent-on-fg: #8ad9f5;
+  --header-bg: rgba(251, 253, 254, 0.8);
+  --backdrop: rgba(10, 20, 24, 0.35);
   --ease: cubic-bezier(0.77, 0, 0.18, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --slide-ms: 1000ms;
@@ -13,6 +24,30 @@
   --pager-w: 36px;
   --font-display: 'Unbounded', 'Arial Black', sans-serif;
   --font-body: 'Manrope', 'Helvetica Neue', Arial, sans-serif;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #000;
+  --fg: #fff;
+  --muted: rgba(255, 255, 255, 0.58);
+  --line: #fff;
+  --line-soft: rgba(255, 255, 255, 0.18);
+  --accent: #8fe1ff;
+  --accent-fill: #8fe1ff;
+  --on-accent: #00151e;
+  --accent-on-fg: #0884b8;
+  --header-bg: rgba(0, 0, 0, 0.75);
+  --backdrop: rgba(0, 0, 0, 0.7);
+}
+/* Smooth colour change while the theme is being swapped */
+:root.theme-swap,
+:root.theme-swap * {
+  transition:
+    background-color 0.45s ease,
+    color 0.45s ease,
+    border-color 0.45s ease,
+    fill 0.45s ease,
+    stroke 0.45s ease !important;
 }
 @media (max-width: 900px) {
   :root {
@@ -26,11 +61,6 @@
   }
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
 
 /* ---------- Hidden scrollbars everywhere ---------- */
 * {
@@ -90,16 +120,16 @@ button {
   cursor: pointer;
 }
 :focus-visible {
-  outline: 1px solid var(--red);
+  outline: 1px solid var(--accent);
   outline-offset: 3px;
 }
 ::selection {
-  background: var(--red);
-  color: var(--fg);
+  background: var(--accent-fill);
+  color: var(--on-accent);
 }
 
 .accent {
-  color: var(--red);
+  color: var(--accent);
 }
 .muted {
   color: var(--muted);
@@ -140,11 +170,11 @@ button {
 .btn:active {
   transform: scale(0.97);
 }
-.btn--red {
-  background: var(--red);
-  color: var(--fg);
+.btn--accent {
+  background: var(--accent-fill);
+  color: var(--on-accent);
 }
-.btn--red::after {
+.btn--accent::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -154,14 +184,14 @@ button {
   z-index: -1;
 }
 @media (hover: hover) {
-  .btn--red:hover {
-    color: var(--red);
+  .btn--accent:hover {
+    color: var(--accent-on-fg);
   }
-  .btn--red:hover::after {
+  .btn--accent:hover::after {
     transform: translateY(0);
   }
 }
-.btn--red.is-done {
+.btn--accent.is-done {
   background: var(--fg);
   color: var(--bg);
 }
@@ -169,8 +199,8 @@ button {
   border-color: var(--line);
 }
 .btn--ghost:hover {
-  border-color: var(--red);
-  color: var(--red);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 .btn--wide {
   width: 100%;
@@ -187,8 +217,8 @@ button {
     transform 0.4s var(--ease-out);
 }
 .icon-btn:hover {
-  border-color: var(--red);
-  color: var(--red);
+  border-color: var(--accent);
+  color: var(--accent);
   transform: rotate(90deg);
 }
 
@@ -204,7 +234,7 @@ button {
   justify-content: space-between;
   gap: 16px;
   border-bottom: 1px solid var(--line-soft);
-  background: rgba(0, 0, 0, 0.75);
+  background: var(--header-bg);
   backdrop-filter: blur(10px);
 }
 .logo {
@@ -221,7 +251,7 @@ button {
 .logo__spark {
   width: 22px;
   height: 22px;
-  color: var(--red);
+  color: var(--accent);
   transition: transform 0.8s var(--ease-out);
 }
 .logo:hover .logo__spark {
@@ -247,7 +277,7 @@ button {
   right: 0;
   bottom: 0;
   height: 1px;
-  background: var(--red);
+  background: var(--accent);
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 0.5s var(--ease-out);
@@ -265,6 +295,7 @@ button {
   gap: 10px;
 }
 .lang,
+.theme-btn,
 .cart-btn {
   display: flex;
   align-items: center;
@@ -276,8 +307,24 @@ button {
   transition: border-color 0.3s;
 }
 .lang:hover,
+.theme-btn:hover,
 .cart-btn:hover {
-  border-color: var(--red);
+  border-color: var(--accent);
+}
+.theme-btn {
+  width: 44px;
+  justify-content: center;
+}
+.theme-btn svg {
+  width: 20px;
+  height: 20px;
+  animation: theme-icon 0.6s var(--ease-out);
+}
+@keyframes theme-icon {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.6);
+  }
 }
 .lang {
   padding: 0 14px;
@@ -300,7 +347,7 @@ button {
   display: block;
   height: 1px;
   margin-top: 2px;
-  background: var(--red);
+  background: var(--accent);
 }
 .cart-btn {
   gap: 10px;
@@ -320,8 +367,9 @@ button {
   border: 1px solid var(--line-soft);
 }
 .cart-btn__count.is-full {
-  background: var(--red);
-  border-color: var(--red);
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+  color: var(--on-accent);
   animation: pop 0.5s var(--ease-out);
 }
 @keyframes pop {
@@ -422,8 +470,8 @@ button {
   transform: scale(1.3);
 }
 .pager__dot.is-active {
-  background: var(--red);
-  border-color: var(--red);
+  background: var(--accent);
+  border-color: var(--accent);
 }
 .pager__title {
   position: absolute;
@@ -459,7 +507,7 @@ button {
   font-size: 11px;
 }
 .counter__current {
-  color: var(--red);
+  color: var(--accent);
   animation: count-in 0.6s var(--ease-out);
 }
 @keyframes count-in {
@@ -586,7 +634,7 @@ button {
 }
 .hero__spark {
   position: absolute;
-  color: var(--red);
+  color: var(--accent);
   animation: twinkle 3s ease-in-out infinite;
 }
 .hero__spark--1 {
@@ -629,7 +677,7 @@ button {
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--red);
+  background: var(--accent);
   animation: line 2s var(--ease) infinite;
 }
 @keyframes line {
@@ -667,7 +715,8 @@ button {
   font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  background: var(--red);
+  background: var(--accent-fill);
+  color: var(--on-accent);
   white-space: nowrap;
 }
 .showcase__stage {
@@ -692,7 +741,7 @@ button {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--red);
+  background: var(--accent);
   top: 50%;
   left: -5px;
   margin-top: -5px;
@@ -802,7 +851,7 @@ button {
   right: 0;
   bottom: -1px;
   height: 3px;
-  background: var(--red);
+  background: var(--accent);
   transform: scaleX(0);
   transition: transform 0.5s var(--ease-out);
 }
@@ -848,10 +897,10 @@ button {
 }
 .catalog__heading span {
   font-size: 11px;
-  color: var(--red);
+  color: var(--accent);
 }
 .is-all .catalog__section.is-active .catalog__heading {
-  color: var(--red);
+  color: var(--accent);
 }
 .item {
   position: relative;
@@ -884,7 +933,7 @@ li:last-child .item {
   width: 10px;
   height: 10px;
   margin-top: -5px;
-  background: var(--red);
+  background: var(--accent);
   animation: pop 0.4s var(--ease-out);
 }
 .item__name {
@@ -905,7 +954,7 @@ li:last-child .item {
   font-size: 10px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--red);
+  color: var(--accent);
   white-space: nowrap;
 }
 .item__vol {
@@ -946,14 +995,14 @@ li:last-child .item {
   content: '';
   position: absolute;
   inset: 0;
-  background: var(--red);
+  background: var(--accent);
   transform: translateY(101%);
   transition: transform 0.6s var(--ease-out);
   z-index: -1;
 }
 @media (hover: hover) {
   .offer:hover {
-    border-color: var(--red);
+    border-color: var(--accent);
   }
   .offer:hover::before {
     transform: translateY(calc(100% - 4px));
@@ -962,7 +1011,7 @@ li:last-child .item {
 .offer__num {
   font-family: var(--font-display);
   font-size: 12px;
-  color: var(--red);
+  color: var(--accent);
 }
 .offer h3 {
   font-family: var(--font-display);
@@ -1032,7 +1081,7 @@ li:last-child .item {
   overflow-wrap: anywhere;
 }
 .contacts__list a {
-  background: linear-gradient(var(--red), var(--red)) 0 100% / 0 1px no-repeat;
+  background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 1px no-repeat;
   transition: background-size 0.4s var(--ease-out);
 }
 .contacts__list a:hover {
@@ -1064,8 +1113,9 @@ li:last-child .item {
   border-color: var(--line);
 }
 .chip.is-active {
-  background: var(--red);
-  border-color: var(--red);
+  background: var(--accent-fill);
+  border-color: var(--accent-fill);
+  color: var(--on-accent);
 }
 .field {
   display: flex;
@@ -1096,7 +1146,7 @@ li:last-child .item {
 }
 .field input:focus,
 .field textarea:focus {
-  border-color: var(--red);
+  border-color: var(--accent);
 }
 .form .btn {
   height: clamp(44px, 6.4cqh, 54px);
@@ -1134,7 +1184,7 @@ li:last-child .item {
 .drawer__backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.7);
+  background: var(--backdrop);
   opacity: 0;
   transition: opacity 0.5s;
 }
@@ -1201,7 +1251,7 @@ li:last-child .item {
   transition: color 0.3s;
 }
 .qty button:hover {
-  color: var(--red);
+  color: var(--accent);
 }
 .qty span {
   min-width: 24px;
@@ -1263,7 +1313,7 @@ li:last-child .item {
   width: 8px;
   height: 8px;
   flex: none;
-  background: var(--red);
+  background: var(--accent);
 }
 @keyframes toast {
   0% {
@@ -1343,9 +1393,40 @@ li:last-child .item {
   .lang span + span::before {
     margin-right: 6px;
   }
+  .theme-btn {
+    width: 38px;
+  }
+}
+/* 320px phones: header holds logo + language + theme + cart */
+@media (max-width: 340px) {
+  .header {
+    gap: 6px;
+  }
+  .header__tools {
+    gap: 5px;
+  }
+  .logo {
+    font-size: 12px;
+    letter-spacing: 0.02em;
+  }
+  .cart-btn {
+    gap: 6px;
+    padding: 0 5px;
+  }
+  .cart-btn__count {
+    min-width: 24px;
+    height: 24px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 @media (max-height: 560px) {
   .lang,
+  .theme-btn,
   .cart-btn {
     height: 38px;
   }

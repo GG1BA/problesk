@@ -35,7 +35,7 @@ export function Partnership({ onApply }: Props) {
         <p>
           <strong>{p.ctaStrong}</strong> {p.ctaText}
         </p>
-        <button className="btn btn--red" onClick={onApply}>
+        <button className="btn btn--accent" onClick={onApply}>
           {p.cta}
         </button>
       </div>
