@@ -93,7 +93,7 @@ export function Contacts({ topic, onTopicChange }: Props) {
               <span>{c.message}</span>
               <textarea name="message" rows={2} />
             </label>
-            <button className="btn btn--red btn--wide" type="submit">
+            <button className="btn btn--accent btn--wide" type="submit">
               {c.send}
             </button>
           </>

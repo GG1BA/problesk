@@ -18,6 +18,8 @@ const en = {
     sections: 'Sections',
     slides: 'Slides',
     switchLang: 'Switch language to Russian',
+    themeDark: 'Switch to dark theme',
+    themeLight: 'Switch to light theme',
   },
   cart: {
     label: 'Cart',
@@ -125,6 +127,8 @@ const ru: Dict = {
     sections: 'Разделы',
     slides: 'Слайды',
     switchLang: 'Переключить язык на английский',
+    themeDark: 'Включить тёмную тему',
+    themeLight: 'Включить светлую тему',
   },
   cart: {
     label: 'Корзина',

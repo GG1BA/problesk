@@ -27,7 +27,7 @@ export function Hero({ onOrder, onPartners }: Props) {
           {h.lead}
         </p>
         <div className="hero__actions reveal" style={d(3)}>
-          <button className="btn btn--red" onClick={onOrder}>
+          <button className="btn btn--accent" onClick={onOrder}>
             {h.order}
           </button>
           <button className="btn btn--ghost" onClick={onPartners}>

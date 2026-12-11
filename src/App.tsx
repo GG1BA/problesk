@@ -9,11 +9,13 @@ import { Contacts, type Topic } from './sections/Contacts';
 import { useSlider } from './hooks/useSlider';
 import type { Product } from './data/products';
 import { dictionaries, I18nContext, readStoredLang, storeLang, type Lang } from './i18n';
+import { applyTheme, readStoredTheme, storeTheme, type Theme } from './theme';
 
 const SLIDE_KEYS = ['home', 'products', 'partners', 'contacts'];
 
 export default function App() {
   const [lang, setLangState] = useState<Lang>(readStoredLang);
+  const [theme, setTheme] = useState<Theme>(readStoredTheme);
   const [cartOpen, setCartOpen] = useState(false);
   const [cart, setCart] = useState<CartLine[]>([]);
   const [topic, setTopic] = useState<Topic>('order');
@@ -26,6 +28,17 @@ export default function App() {
     storeLang(next);
   }, []);
   const i18n = useMemo(() => ({ lang, t, setLang }), [lang, t, setLang]);
+
+  useEffect(() => applyTheme(theme), [theme]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((current) => {
+      const next: Theme = current === 'light' ? 'dark' : 'light';
+      applyTheme(next, true);
+      storeTheme(next);
+      return next;
+    });
+  }, []);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -74,7 +87,7 @@ export default function App() {
 
   return (
     <I18nContext.Provider value={i18n}>
-      <Header active={index} cartCount={count} onNavigate={goTo} onCart={() => setCartOpen(true)} />
+      <Header active={index} cartCount={count} theme={theme} onToggleTheme={toggleTheme} onNavigate={goTo} onCart={() => setCartOpen(true)} />
 
       <main className="viewport">
         <div className="track" style={{ transform: `translate3d(0, ${(-index * 100) / SLIDE_KEYS.length}%, 0)` }}>

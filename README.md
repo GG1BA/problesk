@@ -15,7 +15,8 @@ npm run build    # production build into dist/
 - `src/components/` — header, side pager, cart drawer, SVG product illustrations, logo
 - `src/data/products.ts` — categories, products (English + Russian text), prices and the `CURRENCY` code
 - `src/i18n.ts` — every interface string in Russian and English. Russian is the default (`DEFAULT_LANG`); the EN / RU button in the header switches language and the choice is remembered in the browser
-- `src/index.css` — all styles; colours live in the `:root` variables (`--red`, `--bg`, `--fg`)
+- `src/theme.ts` — light / dark theme. Light is the default (`DEFAULT_THEME`); the sun / moon button in the header switches it and the choice is remembered. A small script in `index.html` applies a saved dark theme before the first paint, so the page never flashes the wrong colours
+- `src/index.css` — all styles. Colours are variables: the light theme is in `:root`, the dark theme in `:root[data-theme='dark']`. The crystal-blue accent comes in four variables — `--accent` (lines, marks and text on the page), `--accent-fill` (buttons, badges, chips), `--on-accent` (text on those fills) and `--accent-on-fg` (button hover)
 
 ## Fitting every screen
 

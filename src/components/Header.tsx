@@ -1,14 +1,17 @@
 import { Logo } from './Logo';
 import { LANGS, useI18n } from '../i18n';
+import type { Theme } from '../theme';
 
 interface Props {
   active: number;
   cartCount: number;
   onNavigate: (index: number) => void;
   onCart: () => void;
+  theme: Theme;
+  onToggleTheme: () => void;
 }
 
-export function Header({ active, cartCount, onNavigate, onCart }: Props) {
+export function Header({ active, cartCount, onNavigate, onCart, theme, onToggleTheme }: Props) {
   const { t, lang, setLang } = useI18n();
 
   return (
@@ -27,6 +30,23 @@ export function Header({ active, cartCount, onNavigate, onCart }: Props) {
         ))}
       </nav>
       <div className="header__tools">
+        <button
+          className="theme-btn"
+          onClick={onToggleTheme}
+          aria-label={theme === 'light' ? t.header.themeDark : t.header.themeLight}
+          title={theme === 'light' ? t.header.themeDark : t.header.themeLight}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" key={theme}>
+            {theme === 'light' ? (
+              <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+            ) : (
+              <g fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" />
+              </g>
+            )}
+          </svg>
+        </button>
         <button
           className="lang"
           onClick={() => setLang(lang === 'en' ? 'ru' : 'en')}

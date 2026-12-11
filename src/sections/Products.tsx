@@ -124,7 +124,7 @@ export function Products({ onAdd }: Props) {
               <strong>{formatPrice(selected.price, lang)}</strong>
             </div>
             <button
-              className={`btn btn--red${added ? ' is-done' : ''}`}
+              className={`btn btn--accent${added ? ' is-done' : ''}`}
               onClick={() => {
                 onAdd(selected);
                 setAdded(true);
